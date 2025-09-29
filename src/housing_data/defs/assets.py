@@ -1,10 +1,10 @@
 import dagster as dg
-from dagster_duckdb import DuckDBResource
+#from dagster_duckdb import DuckDBResource
 
 import pandas as pd
 
 @dg.asset
-def cases(duckdb: DuckDBResource):
+def cases():
     #return "data/-cases.csv"
     url = "data/historic-cases.csv"
 
@@ -14,11 +14,11 @@ def cases(duckdb: DuckDBResource):
     print(raw_df.dtypes)
 
     # Construct DuckDB connection
-    with duckdb.get_connection() as conn:
-        # Use the data from the CSV to create or update a table
-        conn.execute(
-            "CREATE TABLE IF NOT EXISTS raw_cases AS SELECT * FROM raw_df"
-        )
-        if not conn.fetchall():
-            conn.execute("INSERT INTO raw_cases SELECT * FROM raw_df")
+    #with duckdb.get_connection() as conn:
+    #    # Use the data from the CSV to create or update a table
+    #    conn.execute(
+    #        "CREATE TABLE IF NOT EXISTS raw_cases AS SELECT * FROM raw_df"
+    #    )
+    #    if not conn.fetchall():
+    #        conn.execute("INSERT INTO raw_cases SELECT * FROM raw_df")
 
